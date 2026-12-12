@@ -1,0 +1,432 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-navy-950: #070d15;
+  --color-navy-900: #0b1420;
+  --color-navy-800: #132033;
+  --color-navy-700: #1d2f49;
+
+  --color-emerald-900: #093d3a;
+  --color-emerald-800: #0d534f;
+  --color-emerald-700: #116b66;
+  --color-emerald-600: #16857e;
+
+  --color-cream-50: #f9f7f3;
+  --color-cream-100: #f3efe7;
+  --color-cream-200: #e9e4da;
+  --color-sand-300: #d6c6ae;
+  --color-stone-400: #b8b4ac;
+}
+
+:root {
+  --altra-navy: #0b1420;
+  --altra-navy-elevated: #132033;
+  --altra-emerald: #0d534f;
+  --altra-emerald-hover: #116b66;
+  --altra-emerald-bright: #198982;
+  --altra-cream-soft: #f6f3ed;
+  --altra-cream: #e9e4da;
+  --altra-sand: #d6c6ae;
+  --altra-stone: #b8b4ac;
+  --altra-ink-muted: #45505e;
+
+  color-scheme: light;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--altra-navy);
+  background-color: var(--altra-cream-soft);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+}
+
+/* Fluid editorial display sizing (max <= 2.5x min per WCAG 1.4.4 resize rule) */
+.type-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 1.5rem + 3.6vw, 5.25rem);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.type-section {
+  font-family: var(--font-display);
+  font-size: clamp(2.05rem, 1.45rem + 2vw, 3.45rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.type-card-serif {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 1.25rem + 0.65vw, 1.85rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.prose-limit {
+  max-inline-size: 62ch;
+  text-wrap: pretty;
+}
+
+/* Canonical visually hidden utility (modern-web-guidance accessibility) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--altra-navy);
+  color: var(--altra-cream);
+  border: 2px solid var(--altra-sand);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* High-contrast accessible focus ring */
+:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #1fa69e;
+  outline-offset: 3px;
+}
+
+/* Form controls baseline (min 48px touch target, 1rem font prevents iOS zoom) */
+.altra-field-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  line-height: 1.4;
+  min-block-size: 3rem;
+  inline-size: 100%;
+  padding: 0.6875rem 0.875rem;
+  background-color: #ffffff;
+  color: var(--altra-navy);
+  border: 1px solid #96928a;
+  border-radius: 2px;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.altra-field-input:hover {
+  border-color: var(--altra-navy);
+}
+
+.altra-field-input:user-invalid,
+.altra-field-input[aria-invalid="true"] {
+  border-color: #9e2a2b;
+  background-color: #fffafa;
+}
+
+@media (pointer: coarse) {
+  .altra-field-input {
+    min-block-size: 3.25rem;
+  }
+}
+
+/* Responsive site navigation using Popover + ResizeObserver layout switch */
+.site-header .header-row > * {
+  flex-shrink: 0;
+}
+
+.site-header .menu-button {
+  anchor-name: --menu-button;
+}
+
+@supports not selector(:popover-open) {
+  .site-header [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.site-header .site-menu {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 5.5rem;
+  inset-block-start: anchor(--menu-button bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(86dvw, 22rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 6.5rem);
+  margin-block-start: 0.625rem;
+  padding: 1rem;
+  overflow: auto;
+  background-color: var(--altra-navy);
+  color: var(--altra-cream);
+  border: 1px solid var(--altra-sand);
+  border-radius: 2px;
+  box-shadow: 0 18px 48px rgba(11, 20, 32, 0.35);
+}
+
+.site-header .site-menu:is(:popover-open, .\:popover-open) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.site-header .site-menu::backdrop {
+  background-color: rgba(11, 20, 32, 0.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header:not(.is-wide) .site-menu:is(:popover-open, .\:popover-open) {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.22s ease-out,
+      translate 0.22s ease-out,
+      display 0.22s ease-out,
+      overlay 0.22s ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  @starting-style {
+    .site-header:not(.is-wide) .site-menu:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+}
+
+.site-header.is-wide .menu-button {
+  display: none;
+}
+
+.site-header.is-wide .site-menu {
+  position: static;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.5rem;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+
+.site-header.is-wide .site-menu::backdrop {
+  display: none;
+}
+
+.site-header.is-measuring * {
+  transition: none !important;
+}
+
+/* ============================================================
+   Altra Cinematic Intro Motion Sequence (compositor-only)
+   ============================================================ */
+@keyframes altra-triangle-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes altra-plane-ascend-brake {
+  0% {
+    transform: translateY(255px);
+  }
+  70% {
+    transform: translateY(-3px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes altra-jet-trail {
+  0% {
+    opacity: 0;
+    transform: translateY(255px) scaleY(0.5);
+  }
+  32% {
+    opacity: 0.72;
+    transform: translateY(105px) scaleY(1);
+  }
+  75% {
+    opacity: 0.35;
+    transform: translateY(4px) scaleY(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0px) scaleY(0.85);
+  }
+}
+
+@keyframes altra-mark-shift-desktop {
+  0% {
+    transform: translateX(205px) scale(1.18);
+  }
+  100% {
+    transform: translateX(0px) scale(1);
+  }
+}
+
+@keyframes altra-mark-shift-mobile {
+  0% {
+    transform: translateY(46px) scale(1.12);
+  }
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes altra-wordmark-reveal {
+  0% {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes altra-slogan-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes altra-divider-draw {
+  0% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes altra-intro-exit {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.03);
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-triangle-enter {
+    animation: altra-triangle-in 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+  }
+
+  .intro-plane-carve {
+    animation: altra-plane-ascend-brake 0.96s cubic-bezier(0.12, 0.96, 0.24, 1) 0.52s both;
+  }
+
+  .intro-jet-trail {
+    transform-origin: center top;
+    animation: altra-jet-trail 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.52s both;
+  }
+
+  .intro-mark-shift {
+    animation: altra-mark-shift-mobile 0.72s cubic-bezier(0.22, 1, 0.36, 1) 1.38s both;
+  }
+
+  @media (min-width: 640px) {
+    .intro-mark-shift {
+      animation: altra-mark-shift-desktop 0.72s cubic-bezier(0.22, 1, 0.36, 1) 1.38s both;
+    }
+  }
+
+  .intro-divider-line {
+    transform-origin: center;
+    animation: altra-divider-draw 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.48s both;
+  }
+
+  .intro-wordmark-enter {
+    animation: altra-wordmark-reveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1.54s both;
+  }
+
+  .intro-slogan-enter {
+    animation: altra-slogan-reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.72s both;
+  }
+
+  .intro-stage-leaving {
+    animation: altra-intro-exit 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .photo-zoom {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .photo-card:hover .photo-zoom,
+  .photo-card:focus-within .photo-zoom {
+    transform: scale(1.035);
+  }
+}
+
+/* Forced colors (Windows High Contrast) fallbacks */
+@media (forced-colors: active) {
+  .btn-primary,
+  .btn-outline {
+    border: 2px solid ButtonText !important;
+  }
+
+  .nav-link[aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  :where(a:any-link, button, input, select, textarea):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+}
