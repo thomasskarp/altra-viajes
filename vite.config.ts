@@ -9,9 +9,9 @@ export default defineConfig({
     target: 'esnext',
   },
   server: {
-    allowedHosts: ['altra.dev.ar', 'www.altra.dev.ar', 'localhost', '127.0.0.1'],
+    allowedHosts: ['altraviajes.dev.ar', 'altra.dev.ar', 'www.altra.dev.ar', 'localhost', '127.0.0.1'],
   },
   preview: {
-    allowedHosts: ['altra.dev.ar', 'www.altra.dev.ar', 'localhost', '127.0.0.1'],
+    allowedHosts: ['altraviajes.dev.ar', 'altra.dev.ar', 'www.altra.dev.ar', 'localhost', '127.0.0.1'],
   },
 })
